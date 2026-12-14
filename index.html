@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sınırda: İzmir’in Genişlemesi | Yamanlar Yangın İzleme ve Farkındalık Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #F6F4EF;
+      --stone-dark: #E6E1D6;
+      --white: #FFFFFF;
+      --night-forest: #012D04;
+      --emerald: #104908;
+      --pine: #2D6514;
+      --olive: #7C9D39;
+      --sand: #D5D170;
+      --espresso: #2A1109;
+      --dark-brown: #441D0F;
+      --deep-clay: #7A2E16;
+      --rust: #AE3D1D;
+      --amber: #D9701F;
+      --crimson: #B4032C;
+      --deep-wine: #6E021C;
+      --coral: #E8857C;
+      --muted: #5C564E;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--stone);
+      color: var(--espresso);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    .font-editorial { font-family: 'Fraunces', serif; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stone-dark);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem;
+      color: var(--night-forest); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--espresso); font-size: 0.9rem; font-weight: 500;
+      padding: 0.45rem 0.9rem; border-radius: var(--radius); transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--night-forest); color: var(--white);
+    }
+
+    /* Buttons (8px-12px border-radius, flat/border style) */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.25rem; border-radius: var(--radius);
+      font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      cursor: pointer; border: 1.5px solid transparent; transition: 0.2s;
+    }
+    .btn-primary { background: var(--night-forest); color: var(--white); }
+    .btn-primary:hover { background: var(--emerald); }
+    .btn-amber { background: var(--amber); color: var(--white); }
+    .btn-amber:hover { background: var(--rust); }
+    .btn-outline { background: transparent; border-color: var(--espresso); color: var(--espresso); }
+    .btn-outline:hover { background: var(--espresso); color: var(--white); }
+    .btn-outline-light { background: transparent; border-color: var(--sand); color: var(--white); }
+    .btn-outline-light:hover { background: var(--emerald); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--night-forest) 0%, #09260a 65%, var(--deep-wine) 100%);
+      color: var(--white); padding: 4.5rem 1.5rem;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 2.5rem; align-items: center;
+    }
+    .badge-tag {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: rgba(213, 209, 112, 0.16); color: var(--sand);
+      padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.1rem;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.12; margin-bottom: 1.1rem; }
+    .hero p { color: #E2DFD7; font-size: 1.05rem; max-width: 600px; margin-bottom: 1.75rem; }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+
+    .hero-panel {
+      background: rgba(42, 17, 9, 0.78); border: 1px solid rgba(232, 133, 124, 0.35);
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .hero-panel h3 { color: var(--coral); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero-stat-big { font-size: 2.6rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; margin: 0.35rem 0; color: var(--white); }
+    .hero-list { list-style: none; margin-top: 1rem; display: grid; gap: 0.65rem; font-size: 0.92rem; color: var(--stone); }
+    .hero-list li { display: flex; align-items: center; gap: 0.55rem; }
+
+    /* Sections */
+    section { padding: 4.5rem 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
+      border-left: 4px solid var(--pine); padding-left: 1rem;
+    }
+    .section-header h2 { font-size: 1.85rem; color: var(--espresso); }
+    .section-header p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Filters */
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+    .filter-btn {
+      background: var(--white); border: 1.5px solid var(--stone-dark); color: var(--espresso);
+      padding: 0.45rem 0.95rem; border-radius: var(--radius); font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--night-forest); border-color: var(--night-forest); color: var(--white);
+    }
+
+    /* Modular Data Cards */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.4rem;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--stone-dark); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--pine); }
+    .card-top-visual {
+      height: 135px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;
+      color: var(--white); position: relative;
+    }
+    .loc-pill {
+      align-self: flex-start; background: rgba(246, 244, 239, 0.92); color: var(--espresso);
+      padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .card-body { padding: 1.25rem; }
+    .card-body h3 { font-size: 1.2rem; margin-bottom: 0.45rem; }
+    .card-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.1rem; }
+    .card-footer {
+      border-top: 1px solid var(--stone-dark); padding-top: 0.9rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+    .metric-lbl { font-size: 0.78rem; color: var(--muted); display: block; }
+    .detail-link {
+      background: none; border: none; color: var(--espresso); font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .detail-link:hover { color: var(--crimson); }
+
+    /* Interactive Map Section */
+    .map-section { background: var(--night-forest); color: var(--white); }
+    .map-section .section-header { border-left-color: var(--sand); }
+    .map-section .section-header h2 { color: var(--white); }
+    .map-section .section-header p { color: #D4D1C7; }
+
+    .map-workspace {
+      display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 1.5rem; align-items: stretch;
+    }
+    .map-canvas {
+      background: #141c14; border: 1.5px solid var(--pine); border-radius: var(--radius);
+      padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 430px;
+    }
+    .map-svg-box {
+      width: 100%; height: 310px; background: #1a241a; border-radius: 8px; overflow: hidden;
+    }
+    .timeline-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem;
+    }
+    .time-step {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(213, 209, 112, 0.25);
+      color: var(--stone); padding: 0.65rem; border-radius: 8px; text-align: left; cursor: pointer;
+      font-size: 0.82rem; transition: 0.2s;
+    }
+    .time-step.active { background: var(--amber); border-color: var(--amber); color: var(--white); font-weight: 600; }
+
+    .map-controls {
+      background: var(--emerald); border-radius: var(--radius); padding: 1.4rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .layer-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--night-forest); padding: 0.75rem 0.9rem; border-radius: 8px;
+      margin-bottom: 0.65rem; cursor: pointer; font-size: 0.9rem; font-weight: 500;
+    }
+    .layer-toggle input { accent-color: var(--amber); width: 17px; height: 17px; cursor: pointer; }
+    .story-box {
+      background: rgba(1, 45, 4, 0.65); border-left: 3px solid var(--sand);
+      padding: 0.9rem; border-radius: 6px; font-size: 0.88rem; color: var(--stone); margin-top: 0.8rem;
+    }
+
+    /* WUI Cross-Section */
+    .wui-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem;
+    }
+    .wui-zone {
+      border-radius: var(--radius); padding: 1.25rem; color: var(--white);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 195px;
+    }
+    .wui-zone h4 { font-size: 1rem; margin-bottom: 0.45rem; }
+    .wui-zone p { font-size: 0.88rem; opacity: 0.94; }
+
+    /* Interactive Checklist */
+    .checklist-wrap {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start;
+      background: var(--white); border: 1px solid var(--stone-dark); border-radius: var(--radius); padding: 2rem;
+    }
+    .check-item {
+      display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1rem;
+      border: 1.5px solid var(--stone-dark); border-radius: 8px; margin-bottom: 0.7rem;
+      cursor: pointer; transition: 0.2s; font-size: 0.94rem;
+    }
+    .check-item.checked { background: #eef4ea; border-color: var(--pine); font-weight: 600; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--pine); }
+    .score-card {
+      background: var(--espresso); color: var(--white); border-radius: var(--radius); padding: 1.6rem;
+    }
+    .progress-track {
+      background: rgba(255,255,255,0.15); height: 12px; border-radius: 99px; overflow: hidden; margin: 1rem 0;
+    }
+    .progress-fill { background: var(--olive); height: 100%; width: 20%; transition: width 0.3s; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(42, 17, 9, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 200;
+    }
+    .modal-box {
+      background: var(--stone); color: var(--espresso); max-width: 540px; width: 100%;
+      border-radius: var(--radius); padding: 1.8rem; border-top: 6px solid var(--crimson);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--espresso); color: var(--stone); padding: 2.5rem 1.5rem; font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .map-workspace, .checklist-wrap { grid-template-columns: 1fr; }
+      .wui-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wui-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#104908" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L5 12h4l-3 7h12l-3-7h4L12 2z"/>
+          <path d="M12 19v3"/>
+        </svg>
+        Sınırda: İzmir’in Genişlemesi
+      </a>
+      <nav class="nav-links">
+        <a href="#top" class="active">Anasayfa</a>
+        <a href="#bilgiler">Öne Çıkanlar</a>
+        <a href="#harita">Etkileşimli Harita</a>
+        <a href="#wui">WUI İlişkisi</a>
+        <a href="#onlemler">Önlem Rehberi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-tag">Karşıyaka – Yamanlar Hattı • Kent–Orman Sınırı</div>
+        <h1>Sınır Nerede Başlıyor? Yamanlar’a Bak, Riski İncele.</h1>
+        <p>Kentsel genişlemenin kızılçam ormanlarıyla doğrudan temas ettiği Örnekköy, Sancaklı ve Yamanlar Köyü hattında yangın riskini, uydu katmanlarını ve toplumsal önlem adımlarını keşfedin.</p>
+        <div class="hero-actions">
+          <a href="#harita" class="btn btn-amber">Haritayı İncele →</a>
+          <a href="#onlemler" class="btn btn-outline-light">Önlem Rehberi →</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>Canlı Bölge & Saha Özeti</h3>
+        <div class="hero-stat-big">%78 Yüksek Risk</div>
+        <p style="font-size:0.9rem; color:#E8857C;">Kül Olmadan Koruyalım: Sınırda Bilinç, Yarında Nefes.</p>
+        <ul class="hero-list">
+          <li>• <strong>2.000 ha</strong> Ağustos 2024 yangınında zarar gören orman alanı</li>
+          <li>• <strong>%72</strong> yangına hassas baskın kızılçam örtüsü</li>
+          <li>• <strong>3 Aktif Kule</strong> ile 7/24 gözetleme ağı</li>
+          <li>• <strong>30 Metre</strong> önerilen tampon yeşil kuşak</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modular Cards Section -->
+  <section id="bilgiler">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Öne Çıkan Bilgiler</h2>
+          <p>Yamanlar ve sınır mahalleleri için temel veriler, risk seviyeleri ve koruma göstergeleri.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCards('all', this)">Tüm Bölgeler (6)</button>
+        <button class="filter-btn" onclick="filterCards('karsiyaka', this)">Karşıyaka – Yamanlar</button>
+        <button class="filter-btn" onclick="filterCards('yamanlar', this)">Yamanlar Dağı</button>
+        <button class="filter-btn" onclick="filterCards('mahalle', this)">Örnekköy & Sancaklı</button>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Card 1 -->
+        <article class="card" data-zone="karsiyaka">
+          <div>
+            <div class="card-top-visual" style="background: linear-gradient(135deg, #6E021C, #B4032C);">
+              <span class="loc-pill">Karşıyaka – Yamanlar Hattı</span>
+              <span style="font-size:0.82rem; opacity:0.9;">Kuzeyli Rüzgâr & Sıcaklık Koridoru</span>
+            </div>
+            <div class="card-body">
+              <h3>Yangın Riski: Yüksek</h3>
+              <p>Son haftalarda sıcaklıkların artması ve yapılaşmanın orman sınırına dayanmasıyla risk seviyesi kritik eşiğe yükseldi.</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-footer">
+              <div>
+                <span class="metric-val" style="color:#B4032C;">%78</span>
+                <span class="metric-lbl">Risk Seviyesi</span>
+              </div>
+              <button class="detail-link" onclick="openModal('Yangın Riski: Yüksek (%78)', 'Karşıyaka–Yamanlar geçiş hattında düşük nem, şiddetli kuzey rüzgârları ve kuru makilik örtü yangın yayılım hızını artırmaktadır.')">Detayları Gör →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-zone="yamanlar">
+          <div>
+            <div class="card-top-visual" style="background: linear-gradient(135deg, #2A1109, #7A2E16);">
+              <span class="loc-pill">Yamanlar Dağı</span>
+              <span style="font-size:0.82rem; opacity:0.9;">Ağustos 2024 Saha Kaydı</span>
+            </div>
+            <div class="card-body">
+              <h3>Yangın Sonrası Durum</h3>
+              <p>Bölgede 2.000 ha ormanlık alan zarar gördü; eğimli yamaçlarda yağışlarla birlikte erozyon riski oluştu.</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-footer">
+              <div>
+                <span class="metric-val" style="color:#AE3D1D;">2.000 ha</span>
+                <span class="metric-lbl">Zarar Gören Alan</span>
+              </div>
+              <button class="detail-link" onclick="openModal('Yangın Sonrası Durum (2.000 ha)', 'Yamanlar Köyü ve çevresindeki yanan alanlarda doğal tohumlanma süreci izlenmekte, erozyona karşı teraslama çalışmaları planlanmaktadır.')">İncele →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" data-zone="mahalle">
+          <div>
+            <div class="card-top-visual" style="background: linear-gradient(135deg, #104908, #2D6514);">
+              <span class="loc-pill">Örnekköy & Sancaklı</span>
+              <span style="font-size:0.82rem; opacity:0.9;">Konut Çevresi Tampon Alan</span>
+            </div>
+            <div class="card-body">
+              <h3>Alınabilecek Önlemler</h3>
+              <p>Ev çevresinde yanıcı maddeleri ve kuru bitki birikimini azaltarak yangın sıçrama riskini düşürebilirsiniz.</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-footer">
+              <div>
+                <span class="metric-val" style="color:#2D6514;">%60</span>
+                <span class="metric-lbl">Risk Azaltma Potansiyeli</span>
+              </div>
+              <button class="detail-link" onclick="openModal('Konut Çevresi Önlemleri (%60 Etki)', 'Orman kenarındaki yerleşimlerde 10–30 metrelik temiz tampon bölge oluşturmak alevlerin yapılara ulaşmasını büyük ölçüde engeller.')">Rehberi Gör →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" data-zone="yamanlar">
+          <div>
+            <div class="card-top-visual" style="background: linear-gradient(135deg, #012D04, #2D6514);">
+              <span class="loc-pill">Bitki Örtüsü</span>
+              <span style="font-size:0.82rem; opacity:0.9;">Akdeniz Ekosistemi</span>
+            </div>
+            <div class="card-body">
+              <h3>Kızılçam Ormanları</h3>
+              <p>Bölgede baskın bitki türü olan kızılçamlar, yüksek reçine oranları nedeniyle yaz aylarında yangına hassas bir türdür.</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-footer">
+              <div>
+                <span class="metric-val" style="color:#104908;">%72</span>
+                <span class="metric-lbl">Ormanlık Alan Oranı</span>
+              </div>
+              <button class="detail-link" onclick="openModal('Kızılçam Ormanları (%72)', 'Kızılçam kozalakları yangın sonrası doğal yenilenmeye uyum sağlamış olsa da sık tekrarlayan yangınlar ekosistemi kalıcı olarak zayıflatır.')">Detay →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card" data-zone="mahalle">
+          <div>
+            <div class="card-top-visual" style="background: linear-gradient(135deg, #441D0F, #D9701F);">
+              <span class="loc-pill">Risk Haritası</span>
+              <span style="font-size:0.82rem; opacity:0.9;">WUI Temas Analizi</span>
+            </div>
+            <div class="card-body">
+              <h3>Yangın Risk Haritası</h3>
+              <p>Yamanlar, Örnekköy ve Sancaklı çevresinde kent–orman temasının keskinleştiği yüksek riskli alanlar bulunuyor.</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-footer">
+              <div>
+                <span class="metric-val" style="color:#D9701F;">Yamanlar</span>
+                <span class="metric-lbl">Risk Bölgesi</span>
+              </div>
+              <button class="detail-link" onclick="openModal('WUI Yangın Risk Haritası', 'Plansız kentsel genişleme ile orman sınırının iç içe geçtiği noktalar mahalle bazlı katmanlarla haritalandırılmıştır.')">Haritayı İncele →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card" data-zone="karsiyaka">
+          <div>
+            <div class="card-top-visual" style="background: linear-gradient(135deg, #012D04, #441D0F);">
+              <span class="loc-pill">Gözetleme</span>
+              <span style="font-size:0.82rem; opacity:0.9;">Erken Uyarı Altyapısı</span>
+            </div>
+            <div class="card-body">
+              <h3>Gözetleme Kulesi Ağı</h3>
+              <p>Bölgede 3 aktif gözetleme kulesi ve termal izleme noktaları ile 7/24 kesintisiz duman ve ısı takibi sağlanıyor.</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="card-footer">
+              <div>
+                <span class="metric-val" style="color:#012D04;">3</span>
+                <span class="metric-lbl">Aktif Kule</span>
+              </div>
+              <button class="detail-link" onclick="openModal('Gözetleme Kulesi Ağı (3 Aktif Kule)', 'Erken duman tespiti, müdahale ekiplerinin ilk 15 dakika içinde kritik noktalara ulaşmasını sağlar.')">Bilgi Al →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Layered Map -->
+  <section id="harita" class="map-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Etkileşimli Katmanlı Harita & Zaman Çizelgesi</h2>
+          <p>Global Forest Watch ve NASA FIRMS veri hikâyeciliği modeliyle Karşıyaka–Yamanlar sınır değişimini inceleyin.</p>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <div class="map-canvas">
+          <div class="map-svg-box">
+            <svg viewBox="0 0 700 310" width="100%" height="100%">
+              <!-- Background Terrain -->
+              <rect width="700" height="310" fill="#1c241b"/>
+              <!-- Urban Area (Karşıyaka) -->
+              <path d="M0,210 Q180,190 360,220 T700,200 L700,310 L0,310 Z" fill="#441D0F"/>
+              <text x="25" y="280" fill="#D5D170" font-size="13" font-family="Space Grotesk" font-weight="bold">KARŞIYAKA KENTSEL ALAN & ÖRNEKKÖY</text>
+
+              <!-- Layer 1: Pine Forest -->
+              <g id="layerForest">
+                <path d="M0,0 L700,0 L700,195 Q480,175 330,195 T0,185 Z" fill="#2D6514" opacity="0.85"/>
+                <text x="25" y="38" fill="#FFFFFF" font-size="13" font-family="Space Grotesk" font-weight="bold">YAMANLAR DAĞI KIZILÇAM ORMANI (%72)</text>
+              </g>
+
+              <!-- Layer 2: August 2024 Burn Scar -->
+              <g id="layerFire">
+                <path d="M240,55 Q340,35 450,80 Q510,130 430,175 Q310,185 230,140 Z" fill="#B4032C" opacity="0.78"/>
+                <text x="275" y="115" fill="#FFFFFF" font-size="12" font-family="Inter" font-weight="bold">Ağustos 2024 Yangın İzi (2.000 ha)</text>
+              </g>
+
+              <!-- Layer 3: WUI Boundary Line -->
+              <g id="layerWUI">
+                <path d="M0,192 Q210,178 360,205 T700,192" fill="none" stroke="#D9701F" stroke-width="4" stroke-dasharray="10,6"/>
+                <text x="455" y="232" fill="#D9701F" font-size="12" font-family="Space Grotesk" font-weight="bold">WUI Temas Sınırı</text>
+              </g>
+
+              <!-- Layer 4: 30m Buffer Zone -->
+              <g id="layerBuffer">
+                <path d="M0,182 Q210,168 360,195 T700,182" fill="none" stroke="#D5D170" stroke-width="7" opacity="0.85"/>
+                <text x="30" y="168" fill="#D5D170" font-size="12" font-family="Inter" font-weight="bold">Önerilen 30m Tampon Yeşil Kuşak</text>
+              </g>
+
+              <!-- Neighborhood Pins -->
+              <circle cx="150" cy="215" r="6" fill="#FFFFFF"/><text x="162" y="219" fill="#FFFFFF" font-size="11">Örnekköy</text>
+              <circle cx="345" cy="198" r="6" fill="#FFFFFF"/><text x="357" y="202" fill="#FFFFFF" font-size="11">Sancaklı</text>
+              <circle cx="520" cy="135" r="6" fill="#FFFFFF"/><text x="532" y="139" fill="#FFFFFF" font-size="11">Yamanlar Köyü</text>
+            </svg>
+          </div>
+
+          <div class="timeline-bar">
+            <button class="time-step active" onclick="setTimeline(0, this)">
+              <strong>1. 2000–2024</strong><br>Kentsel genişleme ve sınır kaybı
+            </button>
+            <button class="time-step" onclick="setTimeline(1, this)">
+              <strong>2. Ağustos 2024</strong><br>Yamanlar yangını ve WUI etkisi
+            </button>
+            <button class="time-step" onclick="setTimeline(2, this)">
+              <strong>3. İyileşme Planı</strong><br>30m tampon kuşak ve erken uyarı
+            </button>
+          </div>
+        </div>
+
+        <div class="map-controls">
+          <div>
+            <h3 style="margin-bottom:0.9rem; font-size:1.15rem;">Harita Katmanları</h3>
+            <label class="layer-toggle">
+              <span>Kızılçam Orman Örtüsü</span>
+              <input type="checkbox" checked onchange="toggleLayer('layerForest', this.checked)">
+            </label>
+            <label class="layer-toggle">
+              <span>Ağustos 2024 Yangın İzi</span>
+              <input type="checkbox" checked onchange="toggleLayer('layerFire', this.checked)">
+            </label>
+            <label class="layer-toggle">
+              <span>WUI Kent–Orman Sınırı</span>
+              <input type="checkbox" checked onchange="toggleLayer('layerWUI', this.checked)">
+            </label>
+            <label class="layer-toggle">
+              <span>30m Tampon Bölge Önerisi</span>
+              <input type="checkbox" checked onchange="toggleLayer('layerBuffer', this.checked)">
+            </label>
+          </div>
+
+          <div class="story-box" id="storyText">
+            <strong>2000–2024 Dönemi:</strong> Karşıyaka kuzey aksındaki konut genişlemesi doğal tampon kuşağı daraltarak mahalleleri kızılçam ormanıyla doğrudan temas haline getirdi.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WUI Cross Section -->
+  <section id="wui">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Kent – Orman İlişkisi (WUI Kesiti)</h2>
+          <p class="font-editorial" style="font-size:1.05rem;">“Orman Kenarında Yaşam, Ortak Önlemle Güvende Kalır.”</p>
+        </div>
+      </div>
+
+      <div class="wui-grid">
+        <div class="wui-zone" style="background: var(--dark-brown);">
+          <div>
+            <span style="font-size:0.78rem; color:var(--sand); font-weight:700;">01 • KENTSEL ALAN</span>
+            <h4>Yoğun Yerleşim Dokusu</h4>
+            <p>Karşıyaka merkez ve yüksek katlı konut alanları; ısı adası etkisi ve altyapı baskısı oluşturur.</p>
+          </div>
+          <span style="font-size:0.8rem; opacity:0.85;">Yüksek Yapılaşma</span>
+        </div>
+
+        <div class="wui-zone" style="background: var(--crimson);">
+          <div>
+            <span style="font-size:0.78rem; color:var(--white); font-weight:700;">02 • GEÇİŞ BÖLGESİ (WUI)</span>
+            <h4>Örnekköy – Sancaklı Sınırı</h4>
+            <p>Plansız yapılaşmanın ormana doğrudan temas ettiği en kırılgan hat; yangın sıçrama riski en yüksek bölgedir.</p>
+          </div>
+          <span style="font-size:0.8rem; font-weight:700;">Kritik Temas Hattı</span>
+        </div>
+
+        <div class="wui-zone" style="background: var(--olive); color: var(--espresso);">
+          <div>
+            <span style="font-size:0.78rem; font-weight:700;">03 • TAMPON BÖLGE</span>
+            <h4>30m Yeşil Kuşak</h4>
+            <p>Kuru ot ve yanıcı maddelerden arındırılmış koruma bandı yangının yerleşimlere ilerlemesini yavaşlatır.</p>
+          </div>
+          <span style="font-size:0.8rem; font-weight:700;">Önleyici Çözüm</span>
+        </div>
+
+        <div class="wui-zone" style="background: var(--night-forest);">
+          <div>
+            <span style="font-size:0.78rem; color:var(--sand); font-weight:700;">04 • ORMAN ALANI</span>
+            <h4>Yamanlar Kızılçam Ekosistemi</h4>
+            <p>Doğal bitki örtüsü toprağı tutarak erozyonu önler, su havzalarını ve yerel biyoçeşitliliği korur.</p>
+          </div>
+          <span style="font-size:0.8rem; opacity:0.85;">Doğal Koruma Alanı</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Action Checklist -->
+  <section id="onlemler" style="padding-top:1rem;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Etkileşimli Ev & Mahalle Önlem Rehberi</h2>
+          <p>Uyguladığınız adımları işaretleyerek konut çevresi risk azaltma potansiyelinizi hesaplayın.</p>
+        </div>
+      </div>
+
+      <div class="checklist-wrap">
+        <div>
+          <label class="check-item checked">
+            <input type="checkbox" value="20" checked onchange="calcRisk()">
+            <span>Konut çevresindeki 10–30 metrelik alanda kuru ot ve çam ibrelerini temizlemek (+%20)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="15" onchange="calcRisk()">
+            <span>Çatı olukları, bahçe ve balkonlardaki yanıcı malzemeleri kaldırmak (+%15)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="15" onchange="calcRisk()">
+            <span>Mahalle tahliye rotasını ve acil toplanma alanını aile bireyleriyle paylaşmak (+%15)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="10" onchange="calcRisk()">
+            <span>Acil durum çantası, su rezervi ve yangın söndürücü erişimini hazır tutmak (+%10)</span>
+          </label>
+        </div>
+
+        <div class="score-card">
+          <span style="font-size:0.8rem; color:var(--sand); font-weight:700; letter-spacing:0.05em;">CANLI RİSK AZALTMA SKORU</span>
+          <div style="font-size:2.5rem; font-weight:700; font-family:'Space Grotesk',sans-serif; margin-top:0.3rem;" id="riskScoreText">%20 / %60</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="riskProgressBar"></div>
+          </div>
+          <p style="font-size:0.9rem; color:#E2DFD7;">İzmir’in Genişleyen Yüzünde Gerçeği İzle, Hikâyeyi Paylaş. Tüm maddeleri tamamlayarak maksimum bireysel koruma seviyesine ulaşabilirsiniz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-bottom:0.75rem; font-size:1.35rem;"></h3>
+      <p id="modalDesc" style="color:var(--muted); margin-bottom:1.4rem;"></p>
+      <button class="btn btn-primary" onclick="closeModal()">Kapat</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Sınırda: İzmir’in Genişlemesi</strong> — Yamanlar Yangın İzleme ve Farkındalık Platformu
+      </div>
+      <div>
+        Hazırlayanlar: <strong>Ece Şehidoğlu & Cem Kutlu</strong> • GitHub Pages Prototipi
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterCards(zone, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#cardsGrid .card').forEach(card => {
+        card.style.display = (zone === 'all' || card.dataset.zone === zone) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleLayer(id, visible) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = visible ? 'inline' : 'none';
+    }
+
+    const stories = [
+      "<strong>2000–2024 Dönemi:</strong> Karşıyaka kuzey aksındaki konut genişlemesi doğal tampon kuşağı daraltarak mahalleleri kızılçam ormanıyla doğrudan temas haline getirdi.",
+      "<strong>Ağustos 2024 Yamanlar Yangını:</strong> Şiddetli kuzey rüzgârlarıyla hızlanan yangın 2.000 hektarlık alanı etkiledi ve Örnekköy–Sancaklı yerleşim sınırına dayandı.",
+      "<strong>Tampon Kuşak & İyileşme Planı:</strong> Yerleşim sınırında oluşturulacak 30 metrelik yeşil kuşak ve 3 aktif gözetleme kulesi ağı ile gelecek riskler azaltılabilir."
+    ];
+
+    function setTimeline(index, btn) {
+      document.querySelectorAll('.time-step').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('storyText').innerHTML = stories[index];
+    }
+
+    function calcRisk() {
+      let total = 0;
+      document.querySelectorAll('.check-item').forEach(label => {
+        const cb = label.querySelector('input');
+        if (cb.checked) {
+          total += parseInt(cb.value, 10);
+          label.classList.add('checked');
+        } else {
+          label.classList.remove('checked');
+        }
+      });
+      document.getElementById('riskScoreText').textContent = `%${total} / %60`;
+      document.getElementById('riskProgressBar').style.width = `${(total / 60) * 100}%`;
+    }
+
+    function openModal(title, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
