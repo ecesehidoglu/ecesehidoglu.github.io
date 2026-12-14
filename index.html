@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sınırda: İzmir’in Genişlemesi | İzmir Yangın İzleme ve Farkındalık Platformu</title>
+  <title>Sınırda: İzmir’in Genişlemesi | Yamanlar Yangın İzleme ve Farkındalık Platformu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -712,4 +712,277 @@
 
             <div class="firms-legend">
               <span><i class="legend-dot" style="background:#B4032C;"></i>Çok Yüksek Isı Noktası (Kritik)</span>
-              <span><i class="legend-dot" style="background:#D9701F
+              <span><i class="legend-dot" style="background:#D9701F;"></i>Sıcaklık Artışı / Rüzgâr Yönü</span>
+              <span><i class="legend-dot" style="background:#D5D170;"></i>Yerleşim Yakın İzleme</span>
+            </div>
+          </div>
+
+          <div class="firms-panel">
+            <div>
+              <h3 style="font-size:1.1rem; margin-bottom:0.85rem; color:var(--white);">İşaretli Bölgeleri Seç</h3>
+              <div class="region-pills">
+                <button class="region-pill-btn active" onclick="selectFirmsRegion(0, this)">
+                  <span>1. Yamanlar Zirve & Köyü</span>
+                  <span style="font-size:0.75rem; background:rgba(0,0,0,0.35); padding:2px 7px; border-radius:5px;">Kritik</span>
+                </button>
+                <button class="region-pill-btn" onclick="selectFirmsRegion(1, this)">
+                  <span>2. Sancaklı Sınır Hattı</span>
+                  <span style="font-size:0.75rem; background:rgba(0,0,0,0.35); padding:2px 7px; border-radius:5px;">Yüksek</span>
+                </button>
+                <button class="region-pill-btn" onclick="selectFirmsRegion(2, this)">
+                  <span>3. Örnekköy Kent Kenarı</span>
+                  <span style="font-size:0.75rem; background:rgba(0,0,0,0.35); padding:2px 7px; border-radius:5px;">İzleme</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="firms-info-card" id="firmsDetailBox">
+              <strong>Yamanlar Zirve & Köyü:</strong> Uydu sensörlerinin en yoğun ısı kümelenmesi tespit ettiği noktadır. Sık kızılçam ağaçları ve sert rüzgâr nedeniyle kıvılcımlar çok hızlı büyüyebilir.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WUI Cross Section -->
+  <section id="wui">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Kent – Orman İlişkisi (WUI Kesiti)</h2>
+          <p class="font-editorial" style="font-size:1.05rem;">“Orman Kenarında Yaşam, Ortak Önlemle Güvende Kalır.”</p>
+        </div>
+      </div>
+
+      <div class="wui-grid">
+        <div class="wui-zone" style="background: var(--dark-brown);">
+          <div>
+            <span style="font-size:0.78rem; color:var(--sand); font-weight:700;">01 • KENTSEL ALAN</span>
+            <h4>Yoğun Yerleşim Dokusu</h4>
+            <p>Karşıyaka merkez ve yüksek katlı konut alanları; ısı adası etkisi ve altyapı baskısı oluşturur.</p>
+          </div>
+          <span style="font-size:0.8rem; opacity:0.85;">Yüksek Yapılaşma</span>
+        </div>
+
+        <div class="wui-zone" style="background: var(--crimson);">
+          <div>
+            <span style="font-size:0.78rem; color:var(--white); font-weight:700;">02 • GEÇİŞ BÖLGESİ (WUI)</span>
+            <h4>Örnekköy – Sancaklı Sınırı</h4>
+            <p>Plansız yapılaşmanın ormana doğrudan temas ettiği en kırılgan hat; yangın sıçrama riski en yüksek bölgedir.</p>
+          </div>
+          <span style="font-size:0.8rem; font-weight:700;">Kritik Temas Hattı</span>
+        </div>
+
+        <div class="wui-zone" style="background: var(--olive); color: var(--espresso);">
+          <div>
+            <span style="font-size:0.78rem; font-weight:700;">03 • TAMPON BÖLGE</span>
+            <h4>30m Yeşil Kuşak</h4>
+            <p>Kuru ot ve yanıcı maddelerden arındırılmış koruma bandı yangının yerleşimlere ilerlemesini yavaşlatır.</p>
+          </div>
+          <span style="font-size:0.8rem; font-weight:700;">Önleyici Çözüm</span>
+        </div>
+
+        <div class="wui-zone" style="background: var(--night-forest);">
+          <div>
+            <span style="font-size:0.78rem; color:var(--sand); font-weight:700;">04 • ORMAN ALANI</span>
+            <h4>Yamanlar Kızılçam Ekosistemi</h4>
+            <p>Doğal bitki örtüsü toprağı tutarak erozyonu önler, su havzalarını ve yerel biyoçeşitliliği korur.</p>
+          </div>
+          <span style="font-size:0.8rem; opacity:0.85;">Doğal Koruma Alanı</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Part Prevention Guide -->
+  <section id="onlemler" style="padding-top:1rem;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Önlem Rehberi</h2>
+          <p>Yangın riskini azaltmanın bilimsel gerekçeleri ve orman–yerleşim sınırında uygulanabilecek temel önlemler.</p>
+        </div>
+      </div>
+
+      <div class="guide-split">
+        <article class="why-panel">
+          <h3>Neden Önlem Almalıyız?</h3>
+          <p>
+            Akdeniz ve Ege kıyı kuşağı, sıcak ve kurak yaz koşulları nedeniyle orman yangınları açısından en kırılgan bölgeler arasındadır. Orman yangınlarının çok büyük bir bölümü insan kaynaklı ihmal ve dikkatsizlik sonucu ortaya çıkmakta; özellikle yaz aylarında ve günün sıcak saatlerinde risk belirgin şekilde artmaktadır.
+          </p>
+          <p>
+            Karşıyaka–Yamanlar hattında Örnekköy, Sancaklı ve Yamanlar Köyü gibi yerleşimlerin orman sınırıyla iç içe geçmesi (WUI etkisi), kıvılcım ve ısı yayılımının doğrudan yaşam alanlarına ulaşma ihtimalini yükseltir.
+          </p>
+          <p>
+            Ayrıca yangın sonrası bitki örtüsünün zarar görmesi, eğimli yamaçlarda yağışlarla birlikte toprak kaybını ve erozyonu tetikler. Söndürme çabasına güvenmek yerine önceden alınan basit önlemler hem can ve mal güvenliğini korur hem de orman ekosisteminin tahribatını sınırlar.
+          </p>
+          <div class="research-note">
+            <strong>Araştırma ve Kurumsal Bulgular:</strong> Akdeniz/Ege yangın riski değerlendirmeleri, TEMA ve AFAD önleyici yangın çalışmaları ile uydu/veri haritalama bulguları; yangınların büyük kısmının önlenebilir insan kaynaklı etkenlere bağlı olduğunu ve erken önlemin zararı ciddi biçimde azalttığını göstermektedir.
+          </div>
+        </article>
+
+        <article class="measures-panel">
+          <h3>Alınabilecek Önlemler</h3>
+          <ul class="measure-list">
+            <li>
+              <span class="measure-num">01</span>
+              <span>Orman alanlarında ve orman sınırına yakın bölgelerde kesinlikle ateş, mangal veya piknik ateşi yakmamak.</span>
+            </li>
+            <li>
+              <span class="measure-num">02</span>
+              <span>Orman kenarı, yol kenarı ve makilik alanlarda sigara izmariti, cam şişe ve yanıcı atık bırakmamak.</span>
+            </li>
+            <li>
+              <span class="measure-num">03</span>
+              <span>Kuru ot, çalı ve budama atıklarını açık alanda yakmak yerine kontrollü şekilde uzaklaştırmak veya bertaraf etmek.</span>
+            </li>
+            <li>
+              <span class="measure-num">04</span>
+              <span>Konut, bahçe ve müştemilat çevresindeki kuru ot, çam ibresi ve yanıcı malzemeleri temizleyerek tampon aralık oluşturmak.</span>
+            </li>
+            <li>
+              <span class="measure-num">05</span>
+              <span>Çatı olukları, teras, balkon ve bina cephelerinde kuru yaprak ve yanıcı eşya birikmesine izin vermemek.</span>
+            </li>
+            <li>
+              <span class="measure-num">06</span>
+              <span>Bahçe ve arsalarda odun, LPG/yakıt bidonu, tiner ve boya gibi yanıcı maddeleri yapılardan uzakta ve güvenli koşullarda depolamak.</span>
+            </li>
+            <li>
+              <span class="measure-num">07</span>
+              <span>Bina ve konutlarda elektrik tesisatının, prizlerin ve dış aydınlatma kablolarının bakımını düzenli yaptırmak; kıvılcım/ark riskini gidermek.</span>
+            </li>
+            <li>
+              <span class="measure-num">08</span>
+              <span>Ev ve iş yerlerinde yangın söndürme cihazı bulundurmak, bakımını aksatmamak ve tahliye güzergâhlarını açık tutmak.</span>
+            </li>
+            <li>
+              <span class="measure-num">09</span>
+              <span>Mahalle ölçeğinde acil durum toplanma alanlarını, su erişim noktalarını ve komşularla iletişim planını önceden belirlemek.</span>
+            </li>
+            <li>
+              <span class="measure-num">10</span>
+              <span>Duman, alev veya şüpheli bir durum fark edildiğinde vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong>’ni arayarak konum ve rüzgâr yönü bilgisini net paylaşmak.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-bottom:0.75rem; font-size:1.35rem;"></h3>
+      <p id="modalDesc" style="color:var(--muted); margin-bottom:1.4rem;"></p>
+      <button class="btn btn-primary" onclick="closeModal()">Kapat</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Sınırda: İzmir’in Genişlemesi</strong> — Yamanlar Yangın İzleme ve Farkındalık Platformu
+      </div>
+      <div>
+        Hazırlayanlar: <strong>Ece Şehidoğlu & Cem Kutlu</strong> • GitHub Pages Prototipi
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('#mainNav a');
+    const trackedSections = Array.from(navLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveNavById(id) {
+      navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', isMatch);
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').replace('#', '');
+        setActiveNavById(targetId);
+      });
+    });
+
+    function syncNavWithScroll() {
+      const scrollPos = window.scrollY + 140;
+      let currentId = trackedSections[0]?.id || 'top';
+
+      trackedSections.forEach(sec => {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      });
+
+      if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 40) {
+        currentId = trackedSections[trackedSections.length - 1]?.id || currentId;
+      }
+
+      setActiveNavById(currentId);
+    }
+
+    window.addEventListener('scroll', syncNavWithScroll, { passive: true });
+    window.addEventListener('load', syncNavWithScroll);
+
+    function filterCards(zone, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#cardsGrid .card').forEach(card => {
+        card.style.display = (zone === 'all' || card.dataset.zone === zone) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleLayer(id, visible) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = visible ? 'inline' : 'none';
+    }
+
+    const stories = [
+      "<strong>1. Evler Yaklaşıyor:</strong> Eskiden evlerle orman arasında geniş boşluklar vardı. Zamanla yeni binalar yapılınca evler ağaçlara çok yaklaştı.",
+      "<strong>2. Yangın Günü:</strong> Sıcak bir ağustos gününde sert rüzgâr alevleri hızlandırdı ve 2.000 hektarlık orman alanı zarar gördü.",
+      "<strong>3. Koruma Planı:</strong> Evlerle ağaçlar arasına 30 metrelik temiz bir koridor bırakır ve kulelerle gözetlersek yangın evlere ulaşmadan durdurulabilir."
+    ];
+
+    function setTimeline(index, btn) {
+      document.querySelectorAll('.time-step').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('storyText').innerHTML = stories[index];
+    }
+
+    const firmsRegions = [
+      "<strong>Yamanlar Zirve & Köyü:</strong> Uydu sensörlerinin en yoğun ısı kümelenmesi tespit ettiği noktadır. Sık kızılçam ağaçları ve sert rüzgâr nedeniyle kıvılcımlar çok hızlı büyüyebilir.",
+      "<strong>Sancaklı Sınır Hattı:</strong> Ormanla mahalle evlerinin birbirine en çok yaklaştığı geçiş noktasıdır. Uyduda kırmızı-turuncu uyarı veren kıvılcım sıçrama hattıdır.",
+      "<strong>Örnekköy Kent Kenarı:</strong> Şehir yerleşiminin başladığı ilk sınırdır. Bahçelerdeki kuru otların temizlenmesi ve 30m tampon koridor bu bölgeyi doğrudan korur."
+    ];
+
+    function selectFirmsRegion(index, btn) {
+      const buttons = document.querySelectorAll('.region-pill-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else if (buttons[index]) {
+        buttons[index].classList.add('active');
+      }
+      document.getElementById('firmsDetailBox').innerHTML = firmsRegions[index];
+    }
+
+    function openModal(title, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
